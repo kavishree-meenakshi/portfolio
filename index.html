@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavishree Meenakshi R — RF, Embedded &amp; Wireless Engineering</title>
+<meta name="description" content="Portfolio of Kavishree Meenakshi R — final-year ECE student building wireless links, RF front-ends, embedded firmware, and SDR systems.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0%25' stop-color='%23d9485f'/><stop offset='100%25' stop-color='%233b49df'/></linearGradient></defs><circle cx='50' cy='50' r='44' fill='url(%23g)'/><path d='M28 54c7-14 15-14 22 0s15 14 22 0' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf7f2;
+  --bg-soft:#f3ede3;
+  --surface:#ffffff;
+  --surface-alt:#fcfaf6;
+  --ink:#1a1816;
+  --muted:#5c554e;
+  --border:#e6ddd0;
+  --border-strong:#d3c6b4;
+  --accent:#d9485f;
+  --accent-soft:rgba(217,72,95,.11);
+  --indigo:#3b49df;
+  --indigo-soft:rgba(59,73,223,.1);
+  --amber:#c7771a;
+  --amber-soft:rgba(199,119,26,.12);
+  --shadow-sm:0 2px 10px rgba(26,24,22,.04);
+  --shadow-md:0 14px 36px rgba(26,24,22,.08);
+  --nav-bg:rgba(250,247,242,.82);
+  --display:"Bricolage Grotesque",system-ui,sans-serif;
+  --text:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,monospace;
+  --radius:18px;
+}
+
+[data-theme="dark"]{
+  --bg:#121116;
+  --bg-soft:#191821;
+  --surface:#1d1c26;
+  --surface-alt:#23212d;
+  --ink:#f4efe6;
+  --muted:#b3aba2;
+  --border:#2e2b3a;
+  --border-strong:#3f3b50;
+  --accent:#ff6b81;
+  --accent-soft:rgba(255,107,129,.15);
+  --indigo:#7d8cff;
+  --indigo-soft:rgba(125,140,255,.15);
+  --amber:#f0a84b;
+  --amber-soft:rgba(240,168,75,.16);
+  --shadow-sm:0 4px 14px rgba(0,0,0,.22);
+  --shadow-md:0 18px 42px rgba(0,0,0,.38);
+  --nav-bg:rgba(18,17,22,.82);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5.5rem}
+body{
+  margin:0;
+  color:var(--ink);
+  background:var(--bg);
+  font:400 1.03rem/1.65 var(--text);
+  transition:background-color .3s ease,color .3s ease;
+  overflow-x:hidden;
+}
+
+a{color:var(--indigo);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{
+  outline:3px solid var(--accent);
+  outline-offset:3px;
+}
+
+.wrap{max-width:1120px;margin-inline:auto;padding-inline:1.5rem}
+
+/* Progress bar */
+.scroll-bar{
+  position:fixed;top:0;left:0;height:3px;width:0%;z-index:60;
+  background:linear-gradient(90deg,var(--accent),var(--indigo),var(--amber));
+  transition:width .08s linear;
+}
+
+/* Header */
+.top-shell{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  background:var(--nav-bg);
+  border-bottom:1px solid var(--border);
+}
+.top{
+  max-width:1120px;margin-inline:auto;padding:.85rem 1.5rem;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+}
+.brand{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font:700 1.08rem var(--display);color:var(--ink);text-decoration:none;
+  letter-spacing:-.01em;
+}
+.brand-mark{
+  width:28px;height:28px;border-radius:9px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--accent),var(--indigo));
+  color:#fff;font:700 .8rem var(--mono);box-shadow:var(--shadow-sm);
+}
+.nav-wrap{display:flex;align-items:center;gap:.4rem}
+nav{display:flex;align-items:center;gap:.25rem}
+nav a{
+  color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem;
+  padding:.42rem .75rem;border-radius:999px;transition:color .2s,background .2s;
+}
+nav a:hover,nav a.active{color:var(--ink);background:var(--bg-soft)}
+.theme-btn,.menu-btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);
+  height:36px;border-radius:999px;cursor:pointer;font:500 .86rem var(--text);
+  display:inline-flex;align-items:center;gap:.45rem;padding:0 .85rem;
+  transition:border-color .2s,transform .15s,background .2s;
+}
+.theme-btn:hover,.menu-btn:hover{border-color:var(--border-strong);transform:translateY(-1px)}
+.menu-btn{display:none;padding:0 .75rem}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  padding:4.5rem 0 3.75rem;
+  border-bottom:1px solid var(--border);
+}
+.hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;opacity:.85;
+}
+.hero-glow{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(640px circle at 82% 20%,var(--accent-soft),transparent 62%),
+    radial-gradient(560px circle at 14% 75%,var(--indigo-soft),transparent 62%);
+}
+.hero-inner{position:relative;z-index:2}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.55rem;
+  padding:.36rem .85rem;border-radius:999px;
+  background:var(--surface);border:1px solid var(--border);
+  font:500 .82rem var(--mono);color:var(--muted);
+  box-shadow:var(--shadow-sm);margin-bottom:1.35rem;
+}
+.pulse-dot{
+  width:8px;height:8px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 0 0 var(--accent-soft);
+  animation:pulse 2.2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(217,72,95,.45)}
+  70%{box-shadow:0 0 0 9px rgba(217,72,95,0)}
+  100%{box-shadow:0 0 0 0 rgba(217,72,95,0)}
+}
+h1{
+  font:800 clamp(2.35rem,5.4vw,4.15rem)/1.03 var(--display);
+  letter-spacing:-.03em;max-width:16ch;margin:0 0 1.25rem;
+}
+.gradient-word{
+  background:linear-gradient(120deg,var(--accent) 0%,var(--indigo) 65%,var(--amber) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero-lead{
+  font-size:1.18rem;line-height:1.65;max-width:60ch;color:var(--muted);margin:0 0 1.85rem;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin-bottom:2.6rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.75rem 1.25rem;border-radius:999px;font:600 .94rem var(--text);
+  text-decoration:none;cursor:pointer;border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease;
+}
+.btn-primary{
+  background:var(--ink);color:var(--bg);box-shadow:var(--shadow-sm);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.btn-ghost{
+  background:var(--surface);color:var(--ink);border-color:var(--border);
+}
+.btn-ghost:hover{border-color:var(--border-strong);transform:translateY(-2px)}
+
+/* Interactive Signal Journey Strip */
+.journey-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.25rem;box-shadow:var(--shadow-md);
+}
+.journey-head{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;
+  margin-bottom:1rem;
+}
+.journey-title{font:600 .82rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.journey-hint{font-size:.84rem;color:var(--muted)}
+.journey-tabs{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem;
+}
+.journey-tab{
+  text-align:left;background:var(--surface-alt);border:1px solid var(--border);
+  border-radius:13px;padding:.8rem .9rem;cursor:pointer;color:var(--ink);
+  transition:border-color .2s,background .2s,transform .15s,box-shadow .2s;
+}
+.journey-tab:hover{transform:translateY(-2px);border-color:var(--border-strong)}
+.journey-tab[aria-selected="true"]{
+  background:var(--bg-soft);border-color:var(--accent);
+  box-shadow:0 0 0 1px var(--accent-soft);
+}
+.journey-num{display:block;font:500 .74rem var(--mono);color:var(--accent);margin-bottom:.2rem}
+.journey-name{display:block;font:700 .96rem var(--display);line-height:1.25}
+.journey-panel{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem 1.5rem;
+  padding:1rem 1.1rem;border-radius:13px;background:var(--bg-soft);border:1px solid var(--border);
+}
+.journey-copy{max-width:66ch}
+.journey-copy strong{display:block;font:700 1.05rem var(--display);margin-bottom:.25rem}
+.journey-copy p{margin:0;color:var(--muted);font-size:.96rem}
+.journey-jump{
+  display:inline-flex;align-items:center;gap:.4rem;white-space:nowrap;
+  font:600 .88rem var(--text);color:var(--indigo);text-decoration:none;
+  padding:.48rem .88rem;border-radius:999px;background:var(--surface);border:1px solid var(--border);
+}
+.journey-jump:hover{border-color:var(--indigo)}
+
+/* Sections */
+.sec{padding:4.25rem 0;border-bottom:1px solid var(--border)}
+.sec:last-of-type{border-bottom:0}
+.sec-head{
+  display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem;
+  margin-bottom:2.1rem;
+}
+.sec-kicker{
+  display:block;font:500 .78rem var(--mono);text-transform:uppercase;
+  letter-spacing:.09em;color:var(--accent);margin-bottom:.35rem;
+}
+h2{font:800 clamp(1.7rem,3.2vw,2.35rem)/1.12 var(--display);letter-spacing:-.02em;margin:0}
+.sec-sub{color:var(--muted);max-width:48ch;margin:0;font-size:.98rem}
+
+/* Experience Cards */
+.exp-grid{display:grid;gap:1.35rem}
+.card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  padding:1.6rem;box-shadow:var(--shadow-sm);
+  transition:border-color .22s,box-shadow .22s,transform .22s;
+}
+.card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-md)}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:.75rem 1.5rem}
+.exp-role{font:700 1.28rem/1.25 var(--display);margin:0 0 .25rem}
+.exp-org{color:var(--muted);font-size:.96rem;margin:0}
+.date-pill{
+  font:500 .8rem var(--mono);padding:.32rem .72rem;border-radius:999px;
+  background:var(--bg-soft);border:1px solid var(--border);color:var(--ink);
+}
+.exp-summary{margin:1rem 0 1.05rem;max-width:72ch}
+.chip-row{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1rem}
+.chip{
+  font:500 .8rem var(--mono);padding:.26rem .65rem;border-radius:999px;
+  background:var(--surface-alt);border:1px solid var(--border);color:var(--muted);
+}
+.drawer-btn{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:transparent;border:1px solid var(--border);color:var(--ink);
+  font:600 .88rem var(--text);padding:.45rem .9rem;border-radius:999px;cursor:pointer;
+  transition:background .2s,border-color .2s;
+}
+.drawer-btn:hover{background:var(--bg-soft);border-color:var(--border-strong)}
+.drawer-btn svg{transition:transform .22s ease}
+.drawer-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.drawer{
+  display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s ease;
+}
+.drawer.open{grid-template-rows:1fr}
+.drawer-inner{overflow:hidden}
+.drawer-list{
+  margin:1.05rem 0 0;padding:1.05rem 0 0 1.15rem;border-top:1px dashed var(--border);
+}
+.drawer-list li{margin-bottom:.5rem;color:var(--muted);max-width:74ch}
+
+/* Projects */
+.proj-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem}
+.proj-card{
+  display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:0;
+}
+.proj-art{
+  height:148px;padding:1.1rem 1.4rem;position:relative;overflow:hidden;
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:flex-end;justify-content:space-between;
+}
+.proj-art--vlc{
+  background:linear-gradient(135deg,var(--amber-soft),var(--accent-soft));
+}
+.proj-art--filtenna{
+  background:linear-gradient(135deg,var(--indigo-soft),var(--accent-soft));
+}
+.proj-art svg{position:absolute;inset:0;width:100%;height:100%}
+.proj-badge{
+  position:relative;z-index:2;font:500 .76rem var(--mono);
+  background:var(--surface);border:1px solid var(--border);padding:.26rem .65rem;border-radius:999px;
+}
+.proj-body{padding:1.5rem}
+.proj-body h3{font:700 1.3rem/1.25 var(--display);margin:0 0 .7rem}
+.seg{
+  display:inline-flex;gap:.25rem;padding:.24rem;border-radius:999px;
+  background:var(--bg-soft);border:1px solid var(--border);margin-bottom:.9rem;
+}
+.seg button{
+  border:0;background:transparent;color:var(--muted);font:600 .8rem var(--text);
+  padding:.32rem .75rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;
+}
+.seg button[aria-selected="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.proj-pane{min-height:4.9rem;color:var(--muted);margin-bottom:1.1rem}
+
+/* How I Work / Beyond the Bench */
+.ethos-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.ethos-card{
+  position:relative;overflow:hidden;
+}
+.ethos-icon{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;
+  margin-bottom:1rem;font:700 1rem var(--mono);
+}
+.ethos-icon--rose{background:var(--accent-soft);color:var(--accent)}
+.ethos-icon--indigo{background:var(--indigo-soft);color:var(--indigo)}
+.ethos-icon--amber{background:var(--amber-soft);color:var(--amber)}
+.ethos-card h3{font:700 1.15rem var(--display);margin:0 0 .45rem}
+.ethos-card p{margin:0;color:var(--muted);font-size:.96rem}
+
+/* Interactive Skills Explorer */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.filter-btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--muted);
+  padding:.46rem .95rem;border-radius:999px;font:500 .88rem var(--text);cursor:pointer;
+  transition:all .18s ease;
+}
+.filter-btn:hover{border-color:var(--border-strong);color:var(--ink)}
+.filter-btn[aria-pressed="true"]{
+  background:var(--ink);color:var(--bg);border-color:var(--ink);
+}
+.skills-cloud{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.25rem}
+.skill-pill{
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);
+  padding:.54rem .95rem;border-radius:12px;font:500 .9rem var(--text);
+  cursor:pointer;display:inline-flex;align-items:center;gap:.45rem;
+  transition:transform .16s,border-color .16s,background .16s,opacity .2s;
+}
+.skill-pill:hover{transform:translateY(-2px);border-color:var(--indigo)}
+.skill-pill.active{border-color:var(--accent);background:var(--accent-soft)}
+.skill-pill.dim{display:none}
+.skill-dot{width:7px;height:7px;border-radius:50%;background:var(--indigo)}
+.skill-pill[data-cat="rf"] .skill-dot{background:var(--accent)}
+.skill-pill[data-cat="embedded"] .skill-dot{background:var(--amber)}
+.skill-pill[data-cat="tools"] .skill-dot{background:var(--indigo)}
+.skill-pill[data-cat="code"] .skill-dot{background:#2a9d8f}
+.skill-spotlight{
+  padding:1rem 1.2rem;border-radius:14px;background:var(--bg-soft);border:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem;
+}
+.skill-spotlight strong{font:700 .98rem var(--display);margin-right:.45rem}
+.skill-spotlight span{color:var(--muted);font-size:.94rem}
+
+/* Education & Certifications */
+.edu-grid{display:grid;grid-template-columns:1.05fr 1.35fr;gap:1.4rem;align-items:start}
+.cgpa-box{
+  display:inline-flex;align-items:baseline;gap:.5rem;margin-top:.85rem;
+  padding:.5rem .9rem;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);
+}
+.cgpa-val{font:800 1.45rem var(--display);color:var(--accent)}
+.cgpa-lbl{font:500 .82rem var(--mono);color:var(--muted)}
+.cert-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.cert-item{
+  font-size:.88rem;padding:.44rem .8rem;border-radius:10px;
+  background:var(--surface-alt);border:1px solid var(--border);
+}
+.cert-item.hidden{display:none}
+.community-note{
+  margin-top:1.15rem;padding-top:1rem;border-top:1px dashed var(--border);
+  color:var(--muted);font-size:.94rem;
+}
+
+/* Contact */
+.contact-card{
+  background:linear-gradient(135deg,var(--surface),var(--bg-soft));
+  border:1px solid var(--border);border-radius:24px;padding:2.2rem;
+  box-shadow:var(--shadow-md);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1.5rem 2rem;
+}
+.contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.copy-status{
+  font:500 .84rem var(--mono);color:var(--accent);min-height:1.2em;margin-top:.55rem;
+}
+
+footer{
+  padding:2.2rem 0 2.8rem;color:var(--muted);font-size:.9rem;
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+
+/* Reveal animation */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media (max-width:860px){
+  .journey-tabs{grid-template-columns:repeat(2,1fr)}
+  .proj-grid,.ethos-grid,.edu-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  .menu-btn{display:inline-flex}
+  nav{
+    display:none;position:absolute;top:100%;left:0;right:0;
+    background:var(--bg);border-bottom:1px solid var(--border);
+    padding:.85rem 1.5rem 1.1rem;flex-direction:column;align-items:flex-start;
+  }
+  nav.open{display:flex}
+  .journey-tabs{grid-template-columns:1fr}
+  .hero{padding:3.2rem 0 2.75rem}
+  .contact-card{padding:1.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .pulse-dot{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<div class="scroll-bar" id="scrollBar" aria-hidden="true"></div>
+
+<header class="top-shell">
+  <div class="top">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true">KR</span>
+      <span>Kavishree Meenakshi R</span>
+    </a>
+    <div class="nav-wrap">
+      <nav id="siteNav" aria-label="Primary sections">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#character">How I Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button" aria-label="Switch color theme" aria-pressed="false">
+        <span id="themeIcon" aria-hidden="true">&#9788;</span>
+        <span id="themeLabel">Dusk</span>
+      </button>
+      <button class="menu-btn" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation menu">Menu</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="eyebrow">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>Chennai, India &middot; Final-Year ECE &middot; Open to RF &amp; Embedded Roles</span>
+      </div>
+      <h1>From the antenna to the firmware, <span class="gradient-word">built by curiosity.</span></h1>
+      <p class="hero-lead">I'm Kavishree Meenakshi R, a final-year Electronics and Communication Engineering student who loves turning invisible signals into reliable hardware—building Zigbee networks, RF front-ends, SDR transceivers, and optical links.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#experience">Explore my work &rarr;</a>
+        <a class="btn btn-ghost" href="#character">How I work</a>
+        <button class="btn btn-ghost" id="heroCopyEmail" type="button">Copy email</button>
+      </div>
+
+      <div class="journey-card" aria-label="Interactive signal journey">
+        <div class="journey-head">
+          <span class="journey-title">Interactive Signal Journey &mdash; Click a layer</span>
+          <span class="journey-hint">Move across the canvas or pick a layer to see how my work connects</span>
+        </div>
+        <div class="journey-tabs" role="tablist" aria-label="Engineering layers">
+          <button class="journey-tab" role="tab" aria-selected="true" data-stage="0">
+            <span class="journey-num">01 / WAVE &amp; OPTICS</span>
+            <span class="journey-name">Radiate &amp; Sense</span>
+          </button>
+          <button class="journey-tab" role="tab" aria-selected="false" data-stage="1">
+            <span class="journey-num">02 / FRONT-END &amp; SDR</span>
+            <span class="journey-name">Amplify &amp; Tune</span>
+          </button>
+          <button class="journey-tab" role="tab" aria-selected="false" data-stage="2">
+            <span class="journey-num">03 / FIRMWARE &amp; FRAMES</span>
+            <span class="journey-name">Decode &amp; Control</span>
+          </button>
+          <button class="journey-tab" role="tab" aria-selected="false" data-stage="3">
+            <span class="journey-num">04 / TOOLS &amp; PEOPLE</span>
+            <span class="journey-name">Rebuild &amp; Share</span>
+          </button>
+        </div>
+        <div class="journey-panel" id="journeyPanel" role="tabpanel">
+          <div class="journey-copy">
+            <strong id="journeyHeading">Shaping 5G antennas &amp; LED optical channels</strong>
+            <p id="journeyDesc">From designing a compact DSG filtenna in PSpice and EDA tools to tuning LED-and-photodiode Visible Light Communication links through iterative testing.</p>
+          </div>
+          <a class="journey-jump" id="journeyLink" href="#projects">See Projects &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">01 &middot; Experience</span>
+          <h2>Hands-on in the field</h2>
+        </div>
+        <p class="sec-sub">Real hardware, real protocols, and open-ended problems—expand any role to read the full build notes.</p>
+      </div>
+
+      <div class="exp-grid">
+        <article class="card reveal">
+          <div class="exp-top">
+            <div>
+              <h3 class="exp-role">Technical Intern, RF &amp; Embedded Systems</h3>
+              <p class="exp-org">IGCAR (Indira Gandhi Centre for Atomic Research)</p>
+            </div>
+            <span class="date-pill">June 2026</span>
+          </div>
+          <p class="exp-summary">Built and tested multi-node Zigbee sensor networks end to end—integrating a SKY66112-11 PA/LNA RF front-end with ATSAMR21 firmware, reverse-engineering a proprietary serial protocol into a Python/Tkinter GUI, and running field range tests.</p>
+          <div class="chip-row">
+            <span class="chip">ATSAMR21</span>
+            <span class="chip">SKY66112-11 PA/LNA</span>
+            <span class="chip">Zigbee / XCTU</span>
+            <span class="chip">Keil &micro;Vision5</span>
+            <span class="chip">Python &amp; Tkinter</span>
+          </div>
+          <button class="drawer-btn" type="button" aria-expanded="false" aria-controls="exp-igcar">
+            <span>Read full build notes</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="drawer" id="exp-igcar">
+            <div class="drawer-inner">
+              <ul class="drawer-list">
+                <li>Configured and tested Zigbee sensor networks (coordinator, router, end-device nodes) with XCTU, and parsed binary API frames in Python for live diagnostics.</li>
+                <li>Wrote ATSAMR21 firmware in Keil &micro;Vision5 and integrated a SKY66112-11 PA/LNA RF front-end.</li>
+                <li>Reverse-engineered a proprietary serial protocol from a compiled application and rebuilt it as a Python/Tkinter control GUI, with frame-level compatibility confirmed against the firmware.</li>
+                <li>Ran RF range and signal-strength tests across antenna configurations; wrote a multi-section technical report and presented the results.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="exp-top">
+            <div>
+              <h3 class="exp-role">Technical Intern, RF &amp; SDR Systems</h3>
+              <p class="exp-org">CWiSd, Anna University (Guindy)</p>
+            </div>
+            <span class="date-pill">June 2025</span>
+          </div>
+          <p class="exp-summary">Designed software-defined radio transceivers in GNU Radio—exploring signal processing chains, modulation, filtering, and frequency-domain behavior with clear system documentation.</p>
+          <div class="chip-row">
+            <span class="chip">GNU Radio</span>
+            <span class="chip">SDR Transceivers</span>
+            <span class="chip">Modulation &amp; Filtering</span>
+            <span class="chip">Frequency-Domain Analysis</span>
+          </div>
+          <button class="drawer-btn" type="button" aria-expanded="false" aria-controls="exp-cwisd">
+            <span>Read full build notes</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="drawer" id="exp-cwisd">
+            <div class="drawer-inner">
+              <ul class="drawer-list">
+                <li>Designed SDR transceivers in GNU Radio: signal processing, modulation, filtering and frequency-domain analysis.</li>
+                <li>Documented system designs, test procedures and findings.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">02 &middot; Selected Projects</span>
+          <h2>Things I've built &amp; tuned</h2>
+        </div>
+        <p class="sec-sub">Switch between the overview and engineering approach inside each card.</p>
+      </div>
+
+      <div class="proj-grid">
+        <article class="card proj-card reveal">
+          <div class="proj-art proj-art--vlc">
+            <svg viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+              <circle cx="72" cy="75" r="18" fill="none" stroke="currentColor" stroke-opacity=".24" stroke-width="2"/>
+              <circle cx="72" cy="75" r="38" fill="none" stroke="currentColor" stroke-opacity=".16" stroke-width="1.5"/>
+              <circle cx="72" cy="75" r="64" fill="none" stroke="currentColor" stroke-opacity=".1" stroke-width="1.5"/>
+              <path d="M90 75 Q210 38 355 75" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2" stroke-dasharray="5 6"/>
+              <path d="M90 75 Q210 112 355 75" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+            </svg>
+            <span class="proj-badge">Optical Wireless</span>
+          </div>
+          <div class="proj-body">
+            <h3>Visible Light Communication System</h3>
+            <div class="seg" role="tablist" aria-label="VLC details">
+              <button type="button" role="tab" aria-selected="true" data-proj="vlc" data-view="overview">Overview</button>
+              <button type="button" role="tab" aria-selected="false" data-proj="vlc" data-view="approach">How it was tuned</button>
+            </div>
+            <p class="proj-pane" id="pane-vlc">Embedded prototype for high-speed indoor data transmission using LED optical channels and photodiode receivers, bridging light hardware with Python signal logic.</p>
+            <div class="chip-row">
+              <span class="chip">LED</span>
+              <span class="chip">Photodiode</span>
+              <span class="chip">Python</span>
+              <span class="chip">Embedded</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="card proj-card reveal">
+          <div class="proj-art proj-art--filtenna">
+            <svg viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="135" y="28" width="150" height="94" rx="14" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="2"/>
+              <rect x="165" y="48" width="90" height="54" rx="8" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="2"/>
+              <path d="M40 75 H165 M255 75 H380" stroke="currentColor" stroke-opacity=".22" stroke-width="2"/>
+              <path d="M210 20 C248 20 278 44 278 75" fill="none" stroke="currentColor" stroke-opacity=".18" stroke-width="2" stroke-dasharray="4 5"/>
+            </svg>
+            <span class="proj-badge">5G &amp; RF Design</span>
+          </div>
+          <div class="proj-body">
+            <h3>Compact Filtenna Using a DSG Structure</h3>
+            <div class="seg" role="tablist" aria-label="Filtenna details">
+              <button type="button" role="tab" aria-selected="true" data-proj="filtenna" data-view="overview">Overview</button>
+              <button type="button" role="tab" aria-selected="false" data-proj="filtenna" data-view="approach">Validation</button>
+            </div>
+            <p class="proj-pane" id="pane-filtenna">Dual-function filter-antenna engineered for 5G and wireless bands, combining filtering and radiation in one compact footprint.</p>
+            <div class="chip-row">
+              <span class="chip">Antenna Design</span>
+              <span class="chip">DSG Filter</span>
+              <span class="chip">5G</span>
+              <span class="chip">PSpice</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="character">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">03 &middot; How I Work / Beyond the Bench</span>
+          <h2>The character behind the craft</h2>
+        </div>
+        <p class="sec-sub">Engineering is half tools, half temperament—how I approach unfamiliar hardware, tricky bugs, and sharing what I learn.</p>
+      </div>
+
+      <div class="ethos-grid">
+        <article class="card ethos-card reveal">
+          <div class="ethos-icon ethos-icon--rose">01</div>
+          <h3>Reverse-Engineering Mindset</h3>
+          <p>When documentation stops, curiosity takes over. At IGCAR, I decoded a proprietary serial protocol directly from a compiled application and rebuilt it as a Python/Tkinter control GUI with frame-level compatibility against the firmware.</p>
+        </article>
+
+        <article class="card ethos-card reveal">
+          <div class="ethos-icon ethos-icon--indigo">02</div>
+          <h3>Curious, Hands-On Iteration</h3>
+          <p>Good wireless links are earned through patient iteration—tuning Python encoding over LED and photodiode optical channels, comparing antenna configurations in the field, and letting real measurements guide the next tweak.</p>
+        </article>
+
+        <article class="card ethos-card reveal">
+          <div class="ethos-icon ethos-icon--amber">03</div>
+          <h3>Sharing the Signal</h3>
+          <p>As an IEEE Microwave Theory and Technology Society member, I love making RF approachable for peers—including facilitating a hands-on peer workshop on GNU Radio and Software-Defined Radio concepts.</p>
+        </article>
+
+        <article class="card ethos-card reveal">
+          <div class="ethos-icon ethos-icon--rose">04</div>
+          <h3>Across Hardware &amp; Software</h3>
+          <p>I like owning the full chain: pairing low-level C firmware and EDA simulation with clean Python diagnostics, Design Thinking, Machine Learning foundations, and expressive web interfaces.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">04 &middot; Interactive Toolkit</span>
+          <h2>Skills &amp; instruments</h2>
+        </div>
+        <p class="sec-sub">Filter by discipline or click any skill to see where I've put it to work.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="group" aria-label="Filter skills by category">
+        <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" type="button" data-filter="rf" aria-pressed="false">RF &amp; Wireless</button>
+        <button class="filter-btn" type="button" data-filter="embedded" aria-pressed="false">Embedded</button>
+        <button class="filter-btn" type="button" data-filter="tools" aria-pressed="false">Design &amp; EDA</button>
+        <button class="filter-btn" type="button" data-filter="code" aria-pressed="false">Languages &amp; Web</button>
+      </div>
+
+      <div class="skills-cloud reveal" id="skillsCloud">
+        <button class="skill-pill active" type="button" data-cat="rf" data-note="Configured coordinator, router &amp; end-device nodes with XCTU at IGCAR.">
+          <span class="skill-dot" aria-hidden="true"></span>Zigbee / XBee (XCTU)
+        </button>
+        <button class="skill-pill" type="button" data-cat="rf" data-note="Integrated a SKY66112-11 PA/LNA RF front-end and ran antenna range tests.">
+          <span class="skill-dot" aria-hidden="true"></span>PA/LNA Integration &amp; Testing
+        </button>
+        <button class="skill-pill" type="button" data-cat="rf" data-note="Designed SDR transceivers at CWiSd (Anna University) and led a peer workshop.">
+          <span class="skill-dot" aria-hidden="true"></span>GNU Radio (SDR)
+        </button>
+        <button class="skill-pill" type="button" data-cat="embedded" data-note="Wrote embedded C firmware for wireless sensor nodes at IGCAR.">
+          <span class="skill-dot" aria-hidden="true"></span>ATSAMR21 Firmware
+        </button>
+        <button class="skill-pill" type="button" data-cat="embedded" data-note="Primary IDE used to build, flash, and verify ATSAMR21 firmware.">
+          <span class="skill-dot" aria-hidden="true"></span>Keil &micro;Vision5
+        </button>
+        <button class="skill-pill" type="button" data-cat="code" data-note="Parsed Zigbee binary API frames, built a Tkinter control GUI, and coded VLC encoding/decoding.">
+          <span class="skill-dot" aria-hidden="true"></span>Python
+        </button>
+        <button class="skill-pill" type="button" data-cat="code" data-note="Core embedded and systems programming languages across firmware and coursework.">
+          <span class="skill-dot" aria-hidden="true"></span>C &amp; C++
+        </button>
+        <button class="skill-pill" type="button" data-cat="code" data-note="Object-oriented programming and IIT Spoken Tutorial certified.">
+          <span class="skill-dot" aria-hidden="true"></span>Java
+        </button>
+        <button class="skill-pill" type="button" data-cat="code" data-note="Used for data analysis and statistical workflows.">
+          <span class="skill-dot" aria-hidden="true"></span>R &amp; Basic SQL
+        </button>
+        <button class="skill-pill" type="button" data-cat="tools" data-note="Validated frequency response, return loss, and radiation patterns for the 5G DSG filtenna.">
+          <span class="skill-dot" aria-hidden="true"></span>PSpice &amp; EDA Tools
+        </button>
+        <button class="skill-pill" type="button" data-cat="tools" data-note="Signal analysis, simulation, and mathematical modeling.">
+          <span class="skill-dot" aria-hidden="true"></span>MATLAB
+        </button>
+        <button class="skill-pill" type="button" data-cat="tools" data-note="Digital logic, schematic capture, PCB layout, and IC design tools.">
+          <span class="skill-dot" aria-hidden="true"></span>Xilinx, Proteus, Eagle &amp; Tanner
+        </button>
+        <button class="skill-pill" type="button" data-cat="tools" data-note="Online HDL &amp; hardware simulation environment.">
+          <span class="skill-dot" aria-hidden="true"></span>EDA Playground
+        </button>
+        <button class="skill-pill" type="button" data-cat="code" data-note="Crafting clean, responsive, interactive interfaces for the web.">
+          <span class="skill-dot" aria-hidden="true"></span>HTML5, CSS3 &amp; JavaScript
+        </button>
+        <button class="skill-pill" type="button" data-cat="embedded" data-note="Cross-platform development and virtualized toolchains.">
+          <span class="skill-dot" aria-hidden="true"></span>Windows, Linux &amp; VMware
+        </button>
+      </div>
+
+      <div class="skill-spotlight reveal" id="skillSpotlight" aria-live="polite">
+        <div>
+          <strong id="spotTitle">Zigbee / XBee (XCTU)</strong>
+          <span id="spotNote">Configured coordinator, router &amp; end-device nodes with XCTU at IGCAR.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="education">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div>
+          <span class="sec-kicker">05 &middot; Education &amp; Community</span>
+          <h2>Foundations &amp; continuous learning</h2>
+        </div>
+      </div>
+
+      <div class="edu-grid">
+        <article class="card reveal">
+          <span class="date-pill">2023 &ndash; 2027</span>
+          <h3 class="exp-role" style="margin-top:.9rem">B.E. Electronics &amp; Communication Engineering</h3>
+          <p class="exp-org">Sri Sairam Engineering College, Chennai</p>
+          <div class="cgpa-box">
+            <span class="cgpa-val">7.96</span>
+            <span class="cgpa-lbl">CGPA</span>
+          </div>
+          <div class="community-note">
+            <strong>Community:</strong> IEEE Microwave Theory and Technology Society member. Facilitated a peer workshop on GNU Radio and SDR concepts.
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <h3 class="exp-role">Certifications &amp; Courses</h3>
+          <p class="exp-org">Browse by platform to explore completed coursework.</p>
+          <div class="seg" style="margin-top:1rem" role="group" aria-label="Filter certifications">
+            <button type="button" data-cert-filter="all" aria-selected="true">All</button>
+            <button type="button" data-cert-filter="nptel" aria-selected="false">NPTEL</button>
+            <button type="button" data-cert-filter="iit" aria-selected="false">IIT Spoken Tutorial</button>
+            <button type="button" data-cert-filter="guvi" aria-selected="false">GUVI</button>
+          </div>
+          <div class="cert-list" id="certList">
+            <span class="cert-item" data-issuer="nptel">Machine Learning &amp; Deep Learning (NPTEL)</span>
+            <span class="cert-item" data-issuer="nptel">Design Technology &amp; Innovation (NPTEL)</span>
+            <span class="cert-item" data-issuer="nptel">Design Thinking (NPTEL)</span>
+            <span class="cert-item" data-issuer="nptel">Environmental Engineering &amp; Science (NPTEL)</span>
+            <span class="cert-item" data-issuer="iit">eSim (IIT Spoken Tutorial)</span>
+            <span class="cert-item" data-issuer="iit">Arduino (IIT Spoken Tutorial)</span>
+            <span class="cert-item" data-issuer="iit">Scilab (IIT Spoken Tutorial)</span>
+            <span class="cert-item" data-issuer="iit">Java (IIT Spoken Tutorial)</span>
+            <span class="cert-item" data-issuer="iit">LaTeX (IIT Spoken Tutorial)</span>
+            <span class="cert-item" data-issuer="iit">Advanced C++ (IIT Spoken Tutorial)</span>
+            <span class="cert-item" data-issuer="guvi">Introduction to IoT (GUVI)</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="contact">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <div>
+          <span class="sec-kicker">06 &middot; Contact</span>
+          <h2>Let's build something together</h2>
+          <p class="sec-sub" style="margin-top:.55rem">Open to internships and full-time roles in RF, embedded, and wireless engineering.</p>
+          <div class="copy-status" id="copyStatus" aria-live="polite"></div>
+        </div>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href="mailto:r.kavishreemeenakshi@gmail.com">r.kavishreemeenakshi@gmail.com</a>
+          <button class="btn btn-ghost" id="copyEmailBtn" type="button">Copy email</button>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/kavishree-meenakshi-084b682b6" target="_blank" rel="noopener">LinkedIn &nearr;</a>
+          <a class="btn btn-ghost" href="tel:+916381024973">+91 63810 24973</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>Kavishree Meenakshi R &middot; Chennai, India</span>
+  <span>RF, Embedded &amp; Wireless Engineering</span>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // 1. Theme toggle (Daylight / Dusk)
+  const themeBtn = document.getElementById('themeToggle');
+  const themeIcon = document.getElementById('themeIcon');
+  const themeLabel = document.getElementById('themeLabel');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    const isDark = t === 'dark';
+    themeBtn.setAttribute('aria-pressed', String(isDark));
+    themeIcon.innerHTML = isDark ? '&#9789;' : '&#9788;';
+    themeLabel.textContent = isDark ? 'Daylight' : 'Dusk';
+    try { localStorage.setItem('kmr-theme', t); } catch (_) {}
+  }
+  const savedTheme = (() => { try { return localStorage.getItem('kmr-theme'); } catch (_) { return null; } })();
+  if (savedTheme === 'dark' || savedTheme === 'light') applyTheme(savedTheme);
+  themeBtn.addEventListener('click', () => {
+    applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  // 2. Mobile menu
+  const menuBtn = document.getElementById('menuToggle');
+  const siteNav = document.getElementById('siteNav');
+  menuBtn.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    siteNav.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // 3. Scroll progress & active nav highlight
+  const scrollBar = document.getElementById('scrollBar');
+  const sections = [...document.querySelectorAll('main section[id]')];
+  const navLinks = [...siteNav.querySelectorAll('a')];
+  function onScroll() {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    scrollBar.style.width = max > 0 ? `${Math.min(100, (scrollY / max) * 100)}%` : '0%';
+    let activeId = '';
+    for (const s of sections) {
+      if (scrollY + 140 >= s.offsetTop) activeId = s.id;
+    }
+    navLinks.forEach(l => l.classList.toggle('active', l.getAttribute('href') === `#${activeId}`));
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // 4. Reveal on scroll
+  if (!reducedMotion && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+
+  // 5. Creative Hero Ambient Wave Canvas (cursor-reactive ripples, non-lab aesthetic)
+  const canvas = document.getElementById('heroCanvas');
+  const ctx = canvas.getContext('2d');
+  let cw = 0, ch = 0, tick = 0, activeStage = 0;
+  const pointer = { x: 0.65, y: 0.45, tx: 0.65, ty: 0.45, active: false };
+  const ripples = [];
+
+  function sizeCanvas() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    cw = canvas.clientWidth; ch = canvas.clientHeight;
+    canvas.width = cw * dpr; canvas.height = ch * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  const heroEl = canvas.parentElement;
+  heroEl.addEventListener('pointermove', e => {
+    const rect = heroEl.getBoundingClientRect();
+    pointer.tx = (e.clientX - rect.left) / rect.width;
+    pointer.ty = (e.clientY - rect.top) / rect.height;
+    pointer.active = true;
+  });
+  heroEl.addEventListener('pointerdown', e => {
+    const rect = heroEl.getBoundingClientRect();
+    ripples.push({ x: e.clientX - rect.left, y: e.clientY - rect.top, r: 10, a: 0.42 });
+  });
+
+  function drawHeroArt() {
+    ctx.clearRect(0, 0, cw, ch);
+    pointer.x += (pointer.tx - pointer.x) * 0.06;
+    pointer.y += (pointer.ty - pointer.y) * 0.06;
+
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const palettes = [
+      ['rgba(217,72,95,', 'rgba(199,119,26,', 'rgba(59,73,223,'],
+      ['rgba(59,73,223,', 'rgba(217,72,95,', 'rgba(42,157,143,'],
+      ['rgba(199,119,26,', 'rgba(59,73,223,', 'rgba(217,72,95,'],
+      ['rgba(217,72,95,', 'rgba(42,157,143,', 'rgba(59,73,223,']
+    ];
+    const pal = palettes[activeStage % palettes.length];
+    const baseAlpha = isDark ? 0.28 : 0.2;
+
+    for (let layer = 0; layer < 4; layer++) {
+      ctx.beginPath();
+      const freq = 0.0055 + layer * 0.0018 + activeStage * 0.0008;
+      const amp = 20 + layer * 10;
+      const yOff = ch * (0.24 + layer * 0.17);
+      for (let x = 0; x <= cw; x += 12) {
+        const dx = x - pointer.x * cw;
+        const dy = yOff - pointer.y * ch;
+        const dist = Math.hypot(dx, dy);
+        const pull = Math.exp(-dist / 220) * (pointer.y - 0.5) * 44;
+        const y = yOff + Math.sin(x * freq + tick * (0.9 + layer * 0.22) + layer) * amp + pull;
+        x === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = `${pal[layer % 3]}${baseAlpha - layer * 0.03})`;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+    }
+
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 3.2;
+      rp.a *= 0.965;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `${pal[0]}${rp.a})`;
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+      if (rp.a < 0.02) ripples.splice(i, 1);
+    }
+  }
+
+  function animateHero() {
+    tick += 0.018;
+    drawHeroArt();
+    requestAnimationFrame(animateHero);
+  }
+  sizeCanvas();
+  addEventListener('resize', sizeCanvas);
+  reducedMotion ? drawHeroArt() : animateHero();
+
+  // 6. Interactive Signal Journey Tabs
+  const stages = [
+    {
+      heading: 'Shaping 5G antennas & LED optical channels',
+      desc: 'From designing a compact DSG filtenna validated in PSpice and EDA tools to tuning LED-and-photodiode Visible Light Communication links through iterative testing.',
+      href: '#projects',
+      cta: 'See Projects \u2192'
+    },
+    {
+      heading: 'RF front-ends, PA/LNA integration & SDR chains',
+      desc: 'Integrated a SKY66112-11 PA/LNA RF front-end at IGCAR with field antenna range tests, and designed GNU Radio SDR transceivers at CWiSd, Anna University.',
+      href: '#experience',
+      cta: 'See Experience \u2192'
+    },
+    {
+      heading: 'ATSAMR21 firmware & reverse-engineered protocols',
+      desc: 'Wrote firmware in Keil \u00b5Vision5, parsed Zigbee binary API frames in Python, and decoded a proprietary serial protocol from a compiled application.',
+      href: '#experience',
+      cta: 'Read IGCAR Notes \u2192'
+    },
+    {
+      heading: 'Rebuilding control GUIs & mentoring peers',
+      desc: 'Turned decoded frames into a working Python/Tkinter control GUI, wrote multi-section technical reports, and led a peer GNU Radio/SDR workshop via IEEE MTT-S.',
+      href: '#character',
+      cta: 'How I Work \u2192'
+    }
+  ];
+  const jTabs = document.querySelectorAll('.journey-tab');
+  const jHeading = document.getElementById('journeyHeading');
+  const jDesc = document.getElementById('journeyDesc');
+  const jLink = document.getElementById('journeyLink');
+  jTabs.forEach(tab => tab.addEventListener('click', () => {
+    activeStage = Number(tab.dataset.stage);
+    jTabs.forEach(t => t.setAttribute('aria-selected', String(t === tab)));
+    const s = stages[activeStage];
+    jHeading.textContent = s.heading;
+    jDesc.textContent = s.desc;
+    jLink.setAttribute('href', s.href);
+    jLink.textContent = s.cta;
+    ripples.push({ x: cw * (0.2 + activeStage * 0.2), y: ch * 0.55, r: 12, a: 0.36 });
+    if (reducedMotion) drawHeroArt();
+  }));
+
+  // 7. Experience Expandable Drawers
+  document.querySelectorAll('.drawer-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.getAttribute('aria-controls'));
+      const open = target.classList.toggle('open');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.querySelector('span').textContent = open ? 'Hide build notes' : 'Read full build notes';
+    });
+  });
+
+  // 8. Project Segmented Toggles
+  const projCopy = {
+    vlc: {
+      overview: 'Embedded prototype for high-speed indoor data transmission using LED optical channels and photodiode receivers, bridging light hardware with Python signal logic.',
+      approach: 'Implemented encoding and decoding logic in Python and tuned the optical link through iterative testing to improve transmission reliability and throughput.'
+    },
+    filtenna: {
+      overview: 'Dual-function filter-antenna engineered for 5G and wireless bands, combining filtering and radiation in one compact footprint.',
+      approach: 'Modeled a DSG structure and validated frequency response, return loss, and radiation pattern across EDA tools and PSpice.'
+    }
+  };
+  document.querySelectorAll('[data-proj]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.dataset.proj;
+      const view = btn.dataset.view;
+      btn.parentElement.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+      document.getElementById(`pane-${id}`).textContent = projCopy[id][view];
+    });
+  });
+
+  // 9. Interactive Skills Explorer
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const skillPills = document.querySelectorAll('.skill-pill');
+  const spotTitle = document.getElementById('spotTitle');
+  const spotNote = document.getElementById('spotNote');
+
+  function selectSkill(pill) {
+    skillPills.forEach(p => p.classList.remove('active'));
+    pill.classList.add('active');
+    spotTitle.textContent = pill.textContent.trim();
+    spotNote.textContent = pill.dataset.note;
+  }
+
+  filterBtns.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    filterBtns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    let firstVisible = null;
+    skillPills.forEach(p => {
+      const match = f === 'all' || p.dataset.cat === f;
+      p.classList.toggle('dim', !match);
+      if (match && !firstVisible) firstVisible = p;
+    });
+    if (firstVisible) selectSkill(firstVisible);
+  }));
+
+  skillPills.forEach(p => p.addEventListener('click', () => selectSkill(p)));
+
+  // 10. Certifications Filter
+  const certBtns = document.querySelectorAll('[data-cert-filter]');
+  const certItems = document.querySelectorAll('.cert-item');
+  certBtns.forEach(btn => btn.addEventListener('click', () => {
+    const f = btn.dataset.certFilter;
+    certBtns.forEach(b => b.setAttribute('aria-selected', String(b === btn)));
+    certItems.forEach(item => item.classList.toggle('hidden', f !== 'all' && item.dataset.issuer !== f));
+  }));
+
+  // 11. Copy Email Actions
+  const email = 'r.kavishreemeenakshi@gmail.com';
+  const copyStatus = document.getElementById('copyStatus');
+  function handleCopy(btn) {
+    const orig = btn.textContent;
+    const finish = ok => {
+      btn.textContent = ok ? 'Copied \u2713' : email;
+      if (copyStatus) copyStatus.textContent = ok ? `Copied ${email} to clipboard.` : `Email: ${email}`;
+      setTimeout(() => { btn.textContent = orig; }, 2200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(() => finish(true)).catch(() => finish(false));
+    } else {
+      finish(false);
+    }
+  }
+  document.getElementById('copyEmailBtn').addEventListener('click', e => handleCopy(e.currentTarget));
+  document.getElementById('heroCopyEmail').addEventListener('click', e => handleCopy(e.currentTarget));
+})();
+</script>
+</body>
+</html>
